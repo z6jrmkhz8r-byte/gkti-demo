@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GKTI 高考人格鉴定测试</title>
+    <style>
+        /* ==================== CSS变量定义 ==================== */
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --purple: #A855F7;
+            --pink: #EC4899;
+            --blue: #3B82F6;
+            --orange: #F97316;
+            --green: #22C55E;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gradient-1: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 100%);
+            --gradient-2: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);
+            --gradient-3: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-4: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-5: linear-gradient(135deg, #FF6B6B 0%, #A855F7 100%);
+            --shadow: 0 10px 40px rgba(0,0,0,0.15);
+            --shadow-sm: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+            background: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* ==================== 粒子背景 ==================== */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-100px) rotate(180deg); opacity: 0.8; }
+        }
+
+        /* ==================== 页面容器 ==================== */
+        .page {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            min-height: 100vh;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            opacity: 1;
+        }
+
+        /* ==================== 进度条 ==================== */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            z-index: 100;
+            display: none;
+        }
+
+        .progress-bar.active {
+            display: block;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--gradient-1);
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ==================== 封面页 ==================== */
+        .cover-page {
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover-bg {
+            position: absolute;
+            width: 300%;
+            height: 300%;
+            top: -100%;
+            left: -100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255,107,107,0.3) 0%, transparent 30%),
+                radial-gradient(circle at 80% 70%, rgba(168,85,247,0.3) 0%, transparent 30%),
+                radial-gradient(circle at 50% 50%, rgba(78,205,196,0.2) 0%, transparent 40%);
+            animation: bgMove 20s linear infinite;
+        }
+
+        @keyframes bgMove {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 2;
+            max-width: 350px;
+        }
+
+        .cover-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--gradient-1);
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .cover-title {
+            font-size: 48px;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .cover-subtitle {
+            font-size: 16px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .cover-emoji {
+            font-size: 80px;
+            margin: 20px 0;
+            animation: shake 1s infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .cover-features {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .cover-feature {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255,255,255,0.8);
+            font-size: 13px;
+        }
+
+        .cover-feature span:first-child {
+            font-size: 18px;
+        }
+
+        .btn-start {
+            display: inline-block;
+            padding: 18px 60px;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.4);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,107,107,0.5);
+        }
+
+        .btn-start:active {
+            transform: translateY(0);
+        }
+
+        /* ==================== 测试页面 ==================== */
+        .quiz-page {
+            padding: 20px;
+            padding-top: 60px;
+            min-height: 100vh;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-progress-text {
+            font-size: 14px;
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .quiz-question-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .quiz-option {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 16px;
+            padding: 18px 20px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-option::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0%;
+            background: var(--gradient-1);
+            transition: width 0.3s ease;
+            z-index: 0;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: rgba(255,107,107,0.2);
+        }
+
+        .quiz-option.selected::before {
+            width: 5px;
+        }
+
+        .quiz-option span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .option-letter {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            margin-right: 12px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* ==================== Loading页面 ==================== */
+        .loading-page {
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            text-align: center;
+        }
+
+        .loading-content {
+            max-width: 300px;
+        }
+
+        .loading-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .loading-animation {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px;
+        }
+
+        .loading-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 4px solid transparent;
+        }
+
+        .loading-circle:nth-child(1) {
+            width: 100%;
+            height: 100%;
+            border-top-color: var(--primary);
+            animation: spin 1s linear infinite;
+        }
+
+        .loading-circle:nth-child(2) {
+            width: 80%;
+            height: 80%;
+            top: 10%;
+            left: 10%;
+            border-right-color: var(--secondary);
+            animation: spin 1.5s linear infinite reverse;
+        }
+
+        .loading-circle:nth-child(3) {
+            width: 60%;
+            height: 60%;
+            top: 20%;
+            left: 20%;
+            border-bottom-color: var(--accent);
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-emoji {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        .loading-text {
+            color: rgba(255,255,255,0.7);
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        .loading-tips {
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        /* ==================== 结果页 ==================== */
+        .result-page {
+            padding: 20px;
+            padding-top: 40px;
+            min-height: 100vh;
+            overflow-y: auto;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-label {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--gradient-2);
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .result-type {
+            font-size: 56px;
+            font-weight: 900;
+            background: var(--gradient-5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+
+        .result-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .result-nickname {
+            font-size: 16px;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .result-avatar {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: var(--gradient-3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            box-shadow: 0 0 60px rgba(168,85,247,0.4);
+            position: relative;
+            animation: glow 3s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 40px rgba(168,85,247,0.4); }
+            50% { box-shadow: 0 0 80px rgba(168,85,247,0.6); }
+        }
+
+        .result-avatar::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 2px dashed rgba(255,255,255,0.3);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .result-desc {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .result-desc-title {
+            font-size: 14px;
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .result-desc-text {
+            color: rgba(255,255,255,0.9);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .result-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .result-tag {
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50px;
+            font-size: 13px;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-icon {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .result-detail {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .detail-title {
+            font-size: 14px;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-text {
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .result-quote {
+            background: var(--gradient-4);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .quote-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            font-style: italic;
+        }
+
+        .quote-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.8);
+            margin-top: 10px;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn-action {
+            padding: 16px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 8px 25px rgba(255,107,107,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(255,107,107,0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* ==================== 海报页面 ==================== */
+        .poster-page {
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .poster-container {
+            width: 100%;
+            max-width: 360px;
+            background: linear-gradient(180deg, #0f0f23 0%, #1a1a2e 100%);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .poster-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .poster-logo {
+            font-size: 14px;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .poster-type {
+            font-size: 48px;
+            font-weight: 900;
+            background: var(--gradient-5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .poster-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+            margin-top: 5px;
+        }
+
+        .poster-avatar {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--gradient-3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            box-shadow: 0 0 40px rgba(168,85,247,0.3);
+        }
+
+        .poster-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        .poster-tag {
+            padding: 6px 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50px;
+            font-size: 12px;
+            color: white;
+        }
+
+        .poster-desc {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 13px;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .poster-quote {
+            background: var(--gradient-4);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .poster-quote-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            font-style: italic;
+        }
+
+        .poster-footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .poster-qr-hint {
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 15px;
+        }
+
+        .poster-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .poster-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .poster-btn-save {
+            background: var(--gradient-1);
+            color: white;
+        }
+
+        .poster-btn-share {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .poster-btn:hover {
+            transform: scale(1.02);
+        }
+
+        /* ==================== 动画类 ==================== */
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-up {
+            animation: slideUp 0.5s ease forwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scale-in {
+            animation: scaleIn 0.4s ease forwards;
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* ==================== 响应式 ==================== */
+        @media (min-width: 768px) {
+            .cover-title {
+                font-size: 64px;
+            }
+            .quiz-question-text {
+                font-size: 26px;
+            }
+            .result-type {
+                font-size: 72px;
+            }
+            .result-stats {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* ==================== 隐藏类 ==================== */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- 粒子背景 -->
+    <div id="particles"></div>
+
+    <!-- 进度条 -->
+    <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- 封面页 -->
+    <div class="page cover-page active" id="coverPage">
+        <div class="cover-bg"></div>
+        <div class="cover-content">
+            <div class="cover-badge">🔥 爆款测试</div>
+            <div class="cover-emoji">🎓</div>
+            <h1 class="cover-title">GKTI<br>高考人格鉴定</h1>
+            <p class="cover-subtitle">你是哪种高考生？<br>8道题测出你的真实人格！</p>
+            <div class="cover-features">
+                <div class="cover-feature"><span>⏱️</span> 2分钟</div>
+                <div class="cover-feature"><span>🎯</span> 12种人格</div>
+                <div class="cover-feature"><span>📱</span> 真实有趣</div>
+            </div>
+            <button class="btn-start" onclick="startQuiz()">开始测试 →</button>
+            <p style="color: rgba(255,255,255,0.4); font-size: 12px; margin-top: 15px;">已有 128,547 人测过</p>
+        </div>
+    </div>
+
+    <!-- 测试页 -->
+    <div class="page quiz-page" id="quizPage">
+        <div class="quiz-header">
+            <div class="quiz-progress-text" id="progressText">第 1/8 题</div>
+            <div class="quiz-question-text" id="questionText"></div>
+        </div>
+        <div class="quiz-options" id="optionsContainer"></div>
+    </div>
+
+    <!-- Loading页 -->
+    <div class="page loading-page" id="loadingPage">
+        <div class="loading-content">
+            <div class="loading-title">正在分析你的高考人格...</div>
+            <div class="loading-animation">
+                <div class="loading-circle"></div>
+                <div class="loading-circle"></div>
+                <div class="loading-circle"></div>
+                <div class="loading-emoji">🧠</div>
+            </div>
+            <div class="loading-text" id="loadingText">正在读取答题数据...</div>
+            <div class="loading-tips" id="loadingTip">研究表明：认真答题的人更容易获得准确定位</div>
+        </div>
+    </div>
+
+    <!-- 结果页 -->
+    <div class="page result-page" id="resultPage">
+        <div class="result-header">
+            <div class="result-label">🎉 恭喜你获得专属人格</div>
+            <div class="result-avatar" id="resultAvatar">🤓</div>
+            <div class="result-type" id="resultType">YYDS</div>
+            <div class="result-name" id="resultName">永远的神</div>
+            <div class="result-nickname" id="resultNickname">俗称：学霸本霸</div>
+        </div>
+        
+        <div class="result-desc">
+            <div class="result-desc-title">📝 人格解读</div>
+            <div class="result-desc-text" id="resultDesc"></div>
+        </div>
+
+        <div class="result-tags" id="resultTags"></div>
+
+        <div class="result-stats" id="resultStats"></div>
+
+        <div class="result-detail">
+            <div class="detail-title">🎓 适合专业</div>
+            <div class="detail-text" id="resultMajor"></div>
+        </div>
+
+        <div class="result-detail">
+            <div class="detail-title">😱 最怕的事情</div>
+            <div class="detail-text" id="resultFear"></div>
+        </div>
+
+        <div class="result-detail">
+            <div class="detail-title">📚 学习特点</div>
+            <div class="detail-text" id="resultStudy"></div>
+        </div>
+
+        <div class="result-detail">
+            <div class="detail-title">💬 经典语录</div>
+            <div class="detail-text" id="resultQuote"></div>
+        </div>
+
+        <div class="result-quote">
+            <div class="quote-text" id="resultToxic">毒鸡汤：你以为努力就能成功？醒醒吧！</div>
+            <div class="quote-label">— 来自命运的嘲笑</div>
+        </div>
+
+        <div class="result-actions">
+            <button class="btn-action btn-primary" onclick="showPoster()">
+                <span>📸</span> 生成专属海报
+            </button>
+            <button class="btn-action btn-secondary" onclick="restartQuiz()">
+                <span>🔄</span> 重新测试
+            </button>
+            <button class="btn-action btn-secondary" onclick="shareResult()">
+                <span>📤</span> 分享给朋友
+            </button>
+        </div>
+    </div>
+
+    <!-- 海报页 -->
+    <div class="page poster-page" id="posterPage">
+        <div class="poster-container" id="posterContent">
+            <div class="poster-header">
+                <div class="poster-logo">GKTI 高考人格鉴定</div>
+                <div class="poster-type" id="posterType">YYDS</div>
+                <div class="poster-name" id="posterName">永远的神</div>
+            </div>
+            <div class="poster-avatar" id="posterAvatar">🤓</div>
+            <div class="poster-tags" id="posterTags"></div>
+            <div class="poster-desc" id="posterDesc"></div>
+            <div class="poster-quote">
+                <div class="poster-quote-text" id="posterQuote"></div>
+            </div>
+            <div class="poster-footer">
+                <div class="poster-qr-hint">长按保存图片 · 分享到朋友圈</div>
+                <div class="poster-actions">
+                    <button class="poster-btn poster-btn-save" onclick="savePoster()">保存图片</button>
+                    <button class="poster-btn poster-btn-share" onclick="sharePoster()">分享</button>
+                </div>
+            </div>
+        </div>
+        <button class="btn-action btn-secondary" onclick="backToResult()" style="margin-top: 20px;">
+            <span>←</span> 返回结果页
+        </button>
+    </div>
+
+    <script>
+        /* ==================== 题库数据 ==================== */
+        const questions = [
+            {
+                id: 1,
+                question: "高考前一个月，你在干嘛？",
+                options: [
+                    { text: "每天刷一套卷子，卷到飞起", score: { A: 3, B: 1, C: 2, D: 0 } },
+                    { text: "开始佛系复习，能看多少看多少", score: { A: 1, B: 3, C: 0, D: 2 } },
+                    { text: "表面摆烂，实际偷偷学到凌晨", score: { A: 0, B: 2, C: 3, D: 1 } },
+                    { text: "已经放弃治疗，在家躺平", score: { A: 2, B: 0, C: 1, D: 3 } }
+                ]
+            },
+            {
+                id: 2,
+                question: "模拟考成绩出来了，你第一反应是？",
+                options: [
+                    { text: "认真分析错题，制定改进计划", score: { A: 3, B: 1, C: 2, D: 0 } },
+                    { text: "先看看谁是第一名，然后才看自己的", score: { A: 1, B: 2, C: 0, D: 3 } },
+                    { text: "把卷子塞进抽屉，眼不见为净", score: { A: 0, B: 3, C: 1, D: 2 } },
+                    { text: "考完就完了，分数只是数字", score: { A: 2, B: 0, C: 3, D: 1 } }
+                ]
+            },
+            {
+                id: 3,
+                question: "晚自习时，你的状态是？",
+                options: [
+                    { text: "埋头苦读，周围什么都听不到", score: { A: 3, B: 2, C: 1, D: 0 } },
+                    { text: "边学边摸鱼，手机放旁边总想看", score: { A: 1, B: 0, C: 2, D: 3 } },
+                    { text: "和同桌聊八卦，时不时偷瞄手机", score: { A: 0, B: 3, C: 1, D: 2 } },
+                    { text: "神游太虚，脑子里全是诗和远方", score: { A: 2, B: 1, C: 3, D: 0 } }
+                ]
+            },
+            {
+                id: 4,
+                question: "遇到不会的数学题，你选择？",
+                options: [
+                    { text: "死磕到底，不做出来不罢休", score: { A: 3, B: 1, C: 0, D: 2 } },
+                    { text: "先看答案理解，下次再说", score: { A: 1, B: 3, C: 2, D: 0 } },
+                    { text: "跳过，反正高考不一定考", score: { A: 0, B: 2, C: 3, D: 1 } },
+                    { text: "拍照搜题，抄完就忘", score: { A: 2, B: 0, C: 1, D: 3 } }
+                ]
+            },
+            {
+                id: 5,
+                question: "高考前一天晚上，你在？",
+                options: [
+                    { text: "还在疯狂刷题，做最后的挣扎", score: { A: 3, B: 1, C: 0, D: 2 } },
+                    { text: "翻看错题本，临阵磨枪不快也光", score: { A: 1, B: 2, C: 3, D: 0 } },
+                    { text: "已经睡着了，心态贼好", score: { A: 0, B: 3, C: 1, D: 2 } },
+                    { text: "紧张到失眠，疯狂刷手机转移焦虑", score: { A: 2, B: 0, C: 2, D: 3 } }
+                ]
+            },
+            {
+                id: 6,
+                question: "考场上，突然发现题目巨难，你会？",
+                options: [
+                    { text: "深呼吸，让自己冷静下来慢慢做", score: { A: 2, B: 3, C: 1, D: 0 } },
+                    { text: "心态崩了，想哭但忍住了", score: { A: 0, B: 1, C: 3, D: 2 } },
+                    { text: "反正难大家都难，蒙着也能过", score: { A: 1, B: 0, C: 2, D: 3 } },
+                    { text: "开始怀疑人生，考虑复读事宜", score: { A: 3, B: 2, C: 0, D: 1 } }
+                ]
+            },
+            {
+                id: 7,
+                question: "你的错题本状态是？",
+                options: [
+                    { text: "整理得比手账还精美，但从不看", score: { A: 1, B: 0, C: 2, D: 3 } },
+                    { text: "记了满满一本，但下次还是错", score: { A: 0, B: 2, C: 3, D: 1 } },
+                    { text: "从来不整理错题，凭感觉", score: { A: 2, B: 3, C: 1, D: 0 } },
+                    { text: "早就扔了，错过的题还会再错", score: { A: 3, B: 1, C: 0, D: 2 } }
+                ]
+            },
+            {
+                id: 8,
+                question: "高考结束后，你第一件事是？",
+                options: [
+                    { text: "对答案，估分，准备下一轮", score: { A: 3, B: 1, C: 0, D: 2 } },
+                    { text: "疯狂打游戏，把失去的时间补回来", score: { A: 1, B: 3, C: 2, D: 0 } },
+                    { text: "睡三天三夜，其他以后再说", score: { A: 0, B: 2, C: 3, D: 1 } },
+                    { text: "找同学对答案，讨论得热火朝天", score: { A: 2, B: 0, C: 1, D: 3 } }
+                ]
+            }
+        ];
+
+        /* ==================== 人格类型数据 ==================== */
+        const personalities = {
+            "AAAA": {
+                type: "学圣",
+                name: "学习圣人",
+                nickname: "俗称：卷王本王",
+                emoji: "🤓",
+                desc: "你是那种让同学害怕、让老师欣慰、让家长骄傲的存在。学习对你来说就像呼吸一样自然，但偶尔也会因为太优秀而感到孤独（凡尔赛警告）。你的存在本身就是对其他人的降维打击。",
+                tags: ["自律达人", "时间管理大师", "别人家的孩子"],
+                power: 98,
+                nightOwl: 85,
+                collapse: 30,
+                major: "能选啥选啥，反正都能hold住",
+                fear: "考不到年级第一",
+                study: "预习-上课-复习-刷题-复盘，流程比工厂还标准",
+                quote: "\"不是我厉害，只是把你们玩手机的时间用来学习了。\"",
+                toxic: "比你优秀的人还在努力，所以你努力也没用"
+            },
+            "AAAB": {
+                type: "考神",
+                name: "考试战神仙",
+                nickname: "俗称：临时抱佛脚之王",
+                emoji: "🙄",
+                desc: "你是那种平时看起来不咋地，但一到考试就如有神助的存在。平时摸鱼摸得心安理得，考试前突击效率惊人。有人说你是天才，其实只是你掌握了\"量子速读\"的精髓——考前一周顶人家一学期。",
+                tags: ["锦鲤体质", "突击专家", "心态王者"],
+                power: 88,
+                nightOwl: 95,
+                collapse: 45,
+                major: "所有需要突击能力的专业都适合你",
+                fear: "突击时间不够",
+                study: "平时不学，考前猛学，效率出奇迹",
+                quote: "\"别慌，让我先玩完这局游戏。\"",
+                toxic: "平时不努力还指望考试超常发挥？醒醒吧"
+            },
+            "AABA": {
+                type: "摸霸",
+                name: "摸鱼霸主",
+                nickname: "俗称：表面摆烂暗地里卷",
+                emoji: "🤫",
+                desc: "你是那种在人前疯狂摸鱼，暗地里偷偷学习的神秘存在。嘴上说着\"这次肯定考砸了\"，转头就掏出比谁都厚的错题本。你的演技堪称影帝级别，是全班最容易被低估的黑马选手。",
+                tags: ["影帝级演技", "暗中努力", "凡学大师"],
+                power: 92,
+                nightOwl: 88,
+                collapse: 35,
+                major: "需要低调积累的专业，如科研、幕后",
+                fear: "被人发现偷偷学习",
+                study: "人前摸鱼，人后刷题，差异化竞争",
+                quote: "\"我昨晚又打游戏到半夜~（其实学到凌晨1点）\"",
+                toxic: "别装了，你的努力程度已经暴露了"
+            },
+            "ABAA": {
+                type: "理神",
+                name: "理科战神",
+                nickname: "俗称：数学是我的神",
+                emoji: "🧮",
+                desc: "你是那种看到数学题就两眼放光的怪物，对数字和逻辑有着天然的亲近感。别人眼中的难题在你眼里就是送分题，但文科科目却可能让你抓耳挠腮。你的大脑生来就是为理科而生的。",
+                tags: ["理性思维", "逻辑大师", "数学王者"],
+                power: 90,
+                nightOwl: 75,
+                collapse: 40,
+                major: "数学、物理、计算机、工程类",
+                fear: "文科考试",
+                study: "刷题是信仰，错题本是圣经",
+                quote: "\"这道题太简单了，有更难的题吗？\"",
+                toxic: "文科不是难，只是你没遇到对的题目"
+            },
+            "BAAA": {
+                type: "文霸",
+                name: "文综皇帝",
+                nickname: "俗称：文科生的骄傲",
+                emoji: "📖",
+                desc: "你是那种文综能考270+，但数学可能不及格的神奇存在。对历史政治地理有着超乎常人的热爱和理解，写作文如同神助。你的知识储备量让老师都自叹不如，是真正的博学多才。",
+                tags: ["知识渊博", "写作高手", "记忆大师"],
+                power: 86,
+                nightOwl: 60,
+                collapse: 55,
+                major: "文科所有专业，历史、新闻、法律、中文",
+                fear: "数学考试",
+                study: "靠理解和背诵，大题靠套路和小标题",
+                quote: "\"文综不就是默写嘛，答案都在书上。\"",
+                toxic: "数学不好没关系，反正以后买菜也不用微积分"
+            },
+            "ABAB": {
+                type: "熬仙",
+                name: "熬夜战神",
+                nickname: "俗称：凌晨三点的风景我都见过",
+                emoji: "🦉",
+                desc: "你是那种越到晚上越精神的夜行动物，白天昏昏欲睡，晚上生龙活虎。你的生物钟和正常人完全相反，但这丝毫不影响你成为效率大师。凌晨两点刷题是你的日常操作，咖啡是你的续命水。",
+                tags: ["夜猫子", "效率型选手", "咖啡因中毒"],
+                power: 82,
+                nightOwl: 100,
+                collapse: 70,
+                major: "创意类、媒体类、程序员（反正都是熬夜）",
+                fear: "早起",
+                study: "效率看心情，熬夜才是真爱",
+                quote: "\"十二点才开始是我的正常作息。\"",
+                toxic: "熬夜一时爽，一直熬夜火葬场"
+            },
+            "AABB": {
+                type: "稳王",
+                name: "稳定发挥王",
+                nickname: "俗称：中等生之光",
+                emoji: "😌",
+                desc: "你是那种平时成绩稳定在班级中游，不冒尖也不掉队，考试发挥如同开挂般的存在。老师的评语永远是\"稳定但还有进步空间\"，你也因此成为了不上不下的代言人。但这恰恰是最难做到的——稳定才是真本事！",
+                tags: ["稳如老狗", "心态好", "不偏科"],
+                power: 80,
+                nightOwl: 50,
+                collapse: 25,
+                major: "万金油专业，哪儿都能去",
+                fear: "排名下滑",
+                study: "跟着老师走，不多不少刚刚好",
+                quote: "\"差不多就行，差不多就行。\"",
+                toxic: "中等生最大的问题是：啥都行，但啥都不是最好"
+            },
+            "ABBA": {
+                type: "错圣",
+                name: "错题收藏家",
+                nickname: "俗称：错题本比课本还厚",
+                emoji: "📒",
+                desc: "你是那种把\"失败是成功之母\"贯彻到底的选手，错题本整理得比谁都认真，但下次遇到类似的还是照样错。你不是不努力，只是错题太多根本整理不完。你的存在证明了：努力不一定有回报，但不努力肯定没有。",
+                tags: ["越挫越勇", "收藏癖", "坚持不懈"],
+                power: 78,
+                nightOwl: 70,
+                collapse: 65,
+                major: "需要反复训练的专业，如医学、法律",
+                fear: "同样的题错第二遍",
+                study: "错一道记一道，量变引起质变",
+                quote: "\"这道题我整理过了...怎么还是不会？\"",
+                toxic: "错题本厚不代表你会了，只代表你错的够多"
+            },
+            "BBAB": {
+                type: "焦怪",
+                name: "焦虑怪物",
+                nickname: "俗称：还没考试就想复读",
+                emoji: "😰",
+                desc: "你是那种还没进考场就已经想到复读的预言家。从一模焦虑到高考，每天都在\"我不行\"和\"我能行\"之间反复横跳。你的精神状态堪称高考界的一股清流——清澈见底的全是不安。",
+                tags: ["焦虑达人", "自我怀疑", "内心戏丰富"],
+                power: 75,
+                nightOwl: 90,
+                collapse: 95,
+                major: "心理学（太懂自己的焦虑了）",
+                fear: "考场上脑子一片空白",
+                study: "学不进去，焦虑，看书，恶性循环",
+                quote: "\"完了完了完了，这道题不会，下一道也不会...\"",
+                toxic: "焦虑不会让你多考几分，只会让你少考几十分"
+            },
+            "ABBB": {
+                type: "佛系",
+                name: "佛系考生",
+                nickname: "俗称：命里有时终须有",
+                emoji: "🧘",
+                desc: "你是那种对高考保持佛系态度的淡定存在，考得上就上，考不上就去搬砖（不是）。你的心态好到让人怀疑你是不是真的在高考，但事实证明你可能才是人生赢家——不卷，不焦虑，该咋咋地。",
+                tags: ["心态超好", "顺其自然", "活明白了"],
+                power: 72,
+                nightOwl: 40,
+                collapse: 15,
+                major: "哲学、宗教、各类躺平专业",
+                fear: "没有（你根本没有在怕的）",
+                study: "看心情，心情好就学，心情不好就玩",
+                quote: "\"尽人事，听天命。\"",
+                toxic: "佛系一时爽，志愿火葬场"
+            },
+            "BBBB": {
+                type: "学渣",
+                name: "快乐学渣",
+                nickname: "俗称：及格就行开心最重要",
+                emoji: "🤪",
+                desc: "你是那种学习一般但快乐加倍的神奇存在。读书？不存在的。考试？及格就行。你的人生哲学是：开心最重要，成绩什么的都是浮云。虽然成绩不咋地，但你的人缘绝对一流，是班级气氛组的核心成员。",
+                tags: ["社交达人", "气氛组", "心态贼好"],
+                power: 65,
+                nightOwl: 30,
+                collapse: 10,
+                major: "表演、艺术、体育、管理（靠关系的）",
+                fear: "被叫家长",
+                study: "差不多就行，努力？不存在的",
+                quote: "\"人生不只有高考，还有诗和远方...以及游戏。\"",
+                toxic: "不是读书的料？别骗自己了，只是不想努力而已"
+            },
+            "BBBA": {
+                type: "英豪",
+                name: "英语赌神",
+                nickname: "俗称：阅读理解全靠缘分",
+                emoji: "🎰",
+                desc: "你是那种英语考试全靠蒙，但蒙对率奇高的神秘存在。阅读理解？看完题目直接选；完形填空？语感决定一切；作文？背模板套就完事。你可能不知道语法是什么，但你的英语成绩就是让人羡慕嫉妒恨。",
+                tags: ["语感大师", "蒙题高手", "玄学信徒"],
+                power: 83,
+                nightOwl: 55,
+                collapse: 45,
+                major: "英语专业（反正不用学语法）",
+                fear: "老师问为什么选这个选项",
+                study: "靠语感和直觉，语法是什么我不理解",
+                quote: "\"这道题我也不知道为什么，但感觉就是C。\"",
+                toxic: "语感好是因为从小到大做了无数道题，只是你不记得了"
+            }
+        };
+
+        /* ==================== 全局变量 ==================== */
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let userScores = { A: 0, B: 0, C: 0, D: 0 };
+        let currentResult = null;
+
+        /* ==================== 初始化函数 ==================== */
+        function initParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 20) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        /* ==================== 页面切换 ==================== */
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            const targetPage = document.getElementById(pageId);
+            targetPage.classList.add('active');
+            targetPage.style.display = 'flex';
+            setTimeout(() => {
+                targetPage.style.opacity = '1';
+            }, 50);
+        }
+
+        function hidePage(pageId) {
+            const page = document.getElementById(pageId);
+            page.style.opacity = '0';
+            setTimeout(() => {
+                page.classList.remove('active');
+            }, 500);
+        }
+
+        /* ==================== 测试流程 ==================== */
+        function startQuiz() {
+            hidePage('coverPage');
+            setTimeout(() => {
+                showPage('quizPage');
+                document.getElementById('progressBar').classList.add('active');
+                renderQuestion();
+            }, 500);
+        }
+
+        function renderQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('progressText').textContent = `第 ${currentQuestion + 1}/8 题`;
+            document.getElementById('questionText').textContent = q.question;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            const letters = ['A', 'B', 'C', 'D'];
+            q.options.forEach((opt, index) => {
+                const div = document.createElement('div');
+                div.className = 'quiz-option fade-in';
+                div.style.animationDelay = (index * 0.1) + 's';
+                div.innerHTML = `<span><span class="option-letter">${letters[index]}</span>${opt.text}</span>`;
+                div.onclick = () => selectOption(index);
+                optionsContainer.appendChild(div);
+            });
+
+            // 更新进度条
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function selectOption(index) {
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            options[index].classList.add('selected');
+            
+            // 记录答案
+            const q = questions[currentQuestion];
+            userAnswers.push({
+                questionId: q.id,
+                optionIndex: index,
+                scores: q.options[index].score
+            });
+            
+            // 累加分数
+            Object.keys(q.options[index].score).forEach(key => {
+                userScores[key] += q.options[index].score[key];
+            });
+
+            // 延迟进入下一题
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    renderQuestion();
+                } else {
+                    showLoading();
+                }
+            }, 400);
+        }
+
+        function showLoading() {
+            hidePage('quizPage');
+            setTimeout(() => {
+                showPage('loadingPage');
+                document.getElementById('progressFill').style.width = '100%';
+                
+                // 模拟加载动画
+                const tips = [
+                    "正在分析你的答题风格...",
+                    "正在匹配最适合的人格类型...",
+                    "正在计算你的高考战斗力...",
+                    "正在生成专属人格报告...",
+                    "报告生成完毕！"
+                ];
+                const tipElements = document.getElementById('loadingText');
+                const tipSubElements = document.getElementById('loadingTip');
+                
+                let tipIndex = 0;
+                const tipInterval = setInterval(() => {
+                    tipIndex++;
+                    if (tipIndex < tips.length) {
+                        tipElements.textContent = tips[tipIndex];
+                        tipSubElements.textContent = "";
+                    } else {
+                        clearInterval(tipInterval);
+                        setTimeout(() => {
+                            calculateResult();
+                            showResult();
+                        }, 500);
+                    }
+                }, 800);
+            }, 500);
+        }
+
+        /* ==================== 结果计算 ==================== */
+        function calculateResult() {
+            // 简化逻辑：根据A/B分数比例确定人格
+            const totalA = userScores.A;
+            const totalB = userScores.B;
+            const totalC = Object.values(userAnswers).reduce((sum, ans) => sum + ans.scores.C, 0);
+            const totalD = Object.values(userAnswers).reduce((sum, ans) => sum + ans.scores.D, 0);
+
+            // 计算总分
+            const allScores = [totalA, totalB, totalC, totalD];
+            const total = totalA + totalB + totalC + totalD;
+
+            // 根据得分分布决定人格
+            // A代表努力型，B代表放松型，C代表暗卷型，D代表摸鱼型
+            let resultCode;
+            
+            if (totalA >= totalB && totalA >= totalC && totalA >= totalD) {
+                // A类人格 - 努力型
+                if (totalC > totalB) {
+                    resultCode = 'AABA'; // 摸霸
+                } else if (totalD > totalB) {
+                    resultCode = 'AAAA'; // 学圣
+                } else {
+                    resultCode = 'AAAB'; // 考神
+                }
+            } else if (totalB >= totalA && totalB >= totalC && totalB >= totalD) {
+                // B类人格 - 放松型
+                if (totalC > totalA && totalC >= totalD) {
+                    resultCode = 'ABBB'; // 佛系
+                } else if (totalA > totalC) {
+                    resultCode = 'ABBA'; // 错圣
+                } else {
+                    resultCode = 'BBBB'; // 学渣
+                }
+            } else if (totalC >= totalA && totalC >= totalB && totalC >= totalD) {
+                // C类人格 - 暗卷型
+                if (totalA > totalB) {
+                    resultCode = 'ABAA'; // 理神
+                } else if (totalB > totalA) {
+                    resultCode = 'BAAA'; // 文霸
+                } else {
+                    resultCode = 'AABB'; // 稳王
+                }
+            } else {
+                // D类人格 - 摸鱼型
+                if (totalA > totalC && totalA >= totalB) {
+                    resultCode = 'ABAB'; // 熬仙
+                } else if (totalC > totalA && totalC >= totalB) {
+                    resultCode = 'BBAB'; // 焦怪
+                } else {
+                    resultCode = 'BBBA'; // 英豪
+                }
+            }
+
+            // 从人格库中获取结果，确保不为空
+            const keys = Object.keys(personalities);
+            currentResult = personalities[resultCode] || personalities[keys[Math.floor(Math.random() * keys.length)]];
+        }
+
+        function showResult() {
+            // 强制隐藏其他页面，确保结果页显示
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+                page.style.display = 'none';
+                page.style.opacity = '0';
+            });
+            
+            const resultPage = document.getElementById('resultPage');
+            resultPage.style.display = 'flex';
+            resultPage.classList.add('active');
+            
+            setTimeout(() => {
+                resultPage.style.opacity = '1';
+                document.getElementById('progressBar').classList.remove('active');
+                
+                // 填充结果数据
+                document.getElementById('resultAvatar').textContent = currentResult.emoji;
+                document.getElementById('resultType').textContent = currentResult.type;
+                document.getElementById('resultName').textContent = currentResult.name;
+                document.getElementById('resultNickname').textContent = currentResult.nickname;
+                document.getElementById('resultDesc').textContent = currentResult.desc;
+                
+                // 标签
+                const tagsContainer = document.getElementById('resultTags');
+                tagsContainer.innerHTML = '';
+                currentResult.tags.forEach(tag => {
+                    const span = document.createElement('span');
+                    span.className = 'result-tag';
+                    span.textContent = tag;
+                    tagsContainer.appendChild(span);
+                });
+                
+                // 数值
+                const statsContainer = document.getElementById('resultStats');
+                statsContainer.innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-icon">⚔️</div>
+                        <div class="stat-value">${currentResult.power}</div>
+                        <div class="stat-label">高考战斗力</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🦉</div>
+                        <div class="stat-value">${currentResult.nightOwl}%</div>
+                        <div class="stat-label">熬夜指数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💔</div>
+                        <div class="stat-value">${currentResult.collapse}%</div>
+                        <div class="stat-label">崩溃指数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-value">${Math.floor(Math.random() * 50 + 50)}%</div>
+                        <div class="stat-label">与你有同样人格</div>
+                    </div>
+                `;
+                
+                document.getElementById('resultMajor').textContent = currentResult.major;
+                document.getElementById('resultFear').textContent = currentResult.fear;
+                document.getElementById('resultStudy').textContent = currentResult.study;
+                document.getElementById('resultQuote').textContent = currentResult.quote;
+                document.getElementById('resultToxic').textContent = currentResult.toxic;
+            }, 100);
+        }
+
+        /* ==================== 海报功能 ==================== */
+        function showPoster() {
+            // 强制隐藏其他页面，确保海报页显示
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+                page.style.display = 'none';
+                page.style.opacity = '0';
+            });
+            
+            const posterPage = document.getElementById('posterPage');
+            posterPage.style.display = 'flex';
+            posterPage.classList.add('active');
+            
+            setTimeout(() => {
+                posterPage.style.opacity = '1';
+                
+                document.getElementById('posterAvatar').textContent = currentResult.emoji;
+                document.getElementById('posterType').textContent = currentResult.type;
+                document.getElementById('posterName').textContent = currentResult.name;
+                
+                const tagsContainer = document.getElementById('posterTags');
+                tagsContainer.innerHTML = '';
+                currentResult.tags.slice(0, 3).forEach(tag => {
+                    const span = document.createElement('span');
+                    span.className = 'poster-tag';
+                    span.textContent = tag;
+                    tagsContainer.appendChild(span);
+                });
+                
+                document.getElementById('posterDesc').textContent = currentResult.desc.substring(0, 100) + '...';
+                document.getElementById('posterQuote').textContent = currentResult.quote;
+            }, 100);
+        }
+
+        function backToResult() {
+            // 强制切换到结果页
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+                page.style.display = 'none';
+                page.style.opacity = '0';
+            });
+            
+            const resultPage = document.getElementById('resultPage');
+            resultPage.style.display = 'flex';
+            resultPage.classList.add('active');
+            resultPage.style.opacity = '1';
+        }
+
+        function savePoster() {
+            // 使用html2canvas保存海报
+            const posterContent = document.getElementById('posterContent');
+            
+            // 提示用户截图保存
+            alert('请截图保存海报，或长按海报保存图片');
+            
+            // 如果有html2canvas可以用以下代码
+            /*
+            html2canvas(posterContent, {
+                backgroundColor: '#1a1a2e',
+                scale: 2
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'gkti-result.png';
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+            */
+        }
+
+        function sharePoster() {
+            // 复制分享信息
+            const shareText = `我在GKTI高考人格测试中测出了「${currentResult.type}·${currentResult.name}」人格！战斗力高达${currentResult.power}！你也来试试？`;
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(shareText).then(() => {
+                    alert('已复制到剪贴板，快去分享给朋友吧！');
+                });
+            } else {
+                alert('长按海报保存图片，然后分享到朋友圈~');
+            }
+        }
+
+        /* ==================== 分享功能 ==================== */
+        function shareResult() {
+            const shareText = `我在GKTI高考人格测试中测出了「${currentResult.type}·${currentResult.name}」人格！战斗力高达${currentResult.power}！你也来试试？`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'GKTI高考人格鉴定',
+                    text: shareText,
+                    url: window.location.href
+                });
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(shareText).then(() => {
+                    alert('已复制到剪贴板，快去分享给朋友吧！');
+                });
+            } else {
+                alert('请手动复制分享信息给朋友~');
+            }
+        }
+
+        function restartQuiz() {
+            // 重置所有变量
+            currentQuestion = 0;
+            userAnswers = [];
+            userScores = { A: 0, B: 0, C: 0, D: 0 };
+            currentResult = null;
+            
+            hidePage('resultPage');
+            document.getElementById('progressFill').style.width = '0%';
+            
+            setTimeout(() => {
+                showPage('coverPage');
+            }, 500);
+        }
+
+        /* ==================== 启动 ==================== */
+        document.addEventListener('DOMContentLoaded', () => {
+            initParticles();
+        });
+    </script>
+</body>
+</html>
